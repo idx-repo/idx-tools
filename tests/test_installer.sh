@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# shellcheck disable=SC2030,SC2031
 
 # test_installer.sh - Test install.sh and remove.sh symlink creation and removal.
 
