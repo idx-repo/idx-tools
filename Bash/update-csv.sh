@@ -37,18 +37,18 @@ EOF
 
 log_info() {
   if [[ "$QUIET" == false ]]; then
-    echo "$@"
+    echo "$*"
   fi
 }
 
 log_verbose() {
   if [[ "$VERBOSE" == true && "$QUIET" == false ]]; then
-    echo "[debug] $@"
+    echo "[debug] $*"
   fi
 }
 
 log_error() {
-  echo "Error: $@" >&2
+  echo "Error: $*" >&2
 }
 
 # Robust argument parsing supporting -o value, -o=value, --option value, --option=value

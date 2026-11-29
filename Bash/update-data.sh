@@ -29,12 +29,12 @@ EOF
 
 log_info() {
   if [[ "$QUIET" == false ]]; then
-    echo "$@"
+    echo "$*"
   fi
 }
 
 log_error() {
-  echo "Error: $@" >&2
+  echo "Error: $*" >&2
 }
 
 while [[ $# -gt 0 ]]; do

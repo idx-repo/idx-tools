@@ -13,7 +13,7 @@ echo "=== Suite: Installer & Uninstaller ==="
 test_case "Install creates required symlinks in \$HOME/bin"
 (
   export HOME="$TMP_HOME"
-  cd "$REPO_ROOT"
+  cd "$REPO_ROOT" || exit
   # Mock idx-deps and idxdata-update to avoid network or dependency calls during test
   mkdir -p "$TMP_HOME/bin"
   echo '#!/bin/sh' > "$TMP_HOME/bin/idx-deps" && chmod +x "$TMP_HOME/bin/idx-deps"
