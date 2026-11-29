@@ -10,7 +10,7 @@ echo "=== Suite: Syntax & Lint Checks ==="
 test_case "Bash scripts syntax validation (bash -n)"
 for script in "$REPO_ROOT"/Bash/*.sh "$REPO_ROOT"/*.sh; do
   [[ -f "$script" ]] || continue
-  rel_path="${script#$REPO_ROOT/}"
+  rel_path="${script#"$REPO_ROOT"/}"
   if bash -n "$script" 2>/dev/null; then
     TESTS_PASSED=$((TESTS_PASSED + 1))
   else
@@ -22,7 +22,7 @@ done
 test_case "R scripts syntax validation (Rscript parse)"
 for r_script in "$REPO_ROOT"/R/*.R; do
   [[ -f "$r_script" ]] || continue
-  rel_path="${r_script#$REPO_ROOT/}"
+  rel_path="${r_script#"$REPO_ROOT"/}"
   if Rscript -e "invisible(parse(file='$r_script'))" >/dev/null 2>&1; then
     TESTS_PASSED=$((TESTS_PASSED + 1))
   else
