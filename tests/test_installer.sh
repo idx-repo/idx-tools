@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# shellcheck disable=SC2030,SC2031
 
 # test_installer.sh - Test install.sh and remove.sh symlink creation and removal.
 
@@ -13,16 +14,18 @@ echo "=== Suite: Installer & Uninstaller ==="
 test_case "Install creates required symlinks in \$HOME/bin"
 (
   export HOME="$TMP_HOME"
-  cd "$REPO_ROOT"
+  cd "$REPO_ROOT" || exit
   # Mock idx-deps and idxdata-update to avoid network or dependency calls during test
   mkdir -p "$TMP_HOME/bin"
-  echo '#!/bin/sh' > "$TMP_HOME/bin/idx-deps" && chmod +x "$TMP_HOME/bin/idx-deps"
-  echo '#!/bin/sh' > "$TMP_HOME/bin/idxdata-update" && chmod +x "$TMP_HOME/bin/idxdata-update"
-  export PATH="$TMP_HOME/bin:$PATH"
+  MOCK_BIN="$(mktemp -d /tmp/idx_mock_bin_XXXXXX)"
+  echo '#!/bin/sh' > "$MOCK_BIN/idx-deps" && chmod +x "$MOCK_BIN/idx-deps"
+  echo '#!/bin/sh' > "$MOCK_BIN/idxdata-update" && chmod +x "$MOCK_BIN/idxdata-update"
+  export PATH="$MOCK_BIN:$TMP_HOME/bin:$PATH"
 
   # Run install.sh (skipping git clone if ~/.idx-data exists)
   mkdir -p "$TMP_HOME/.idx-data"
   sh "$REPO_ROOT/install.sh" >/dev/null 2>&1
+  rm -rf "$MOCK_BIN"
 )
 
 assert_file_exists "$TMP_HOME/bin/idxDaily" "idxDaily symlink"

@@ -44,18 +44,18 @@ EOF
 
 log_info() {
   if [[ "$QUIET" == false ]]; then
-    echo "$@"
+    echo "$*"
   fi
 }
 
 log_verbose() {
   if [[ "$VERBOSE" == true && "$QUIET" == false ]]; then
-    echo "[debug] $@"
+    echo "[debug] $*"
   fi
 }
 
 log_error() {
-  echo "Error: $@" >&2
+  echo "Error: $*" >&2
 }
 
 # Auto-detect target if invoked via specific script name/symlink
